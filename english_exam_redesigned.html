@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Cuối Học Kì I — KTPL 12 & Tiếng Anh 12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .fade-in { animation: fadeIn 0.28s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-warn { animation: pulseWarn 1.4s infinite; }
+    @keyframes pulseWarn {
+      0%, 100% { background-color: #fef2f2; color: #dc2626; border-color: #fca5a5; }
+      50% { background-color: #fee2e2; color: #b91c1c; border-color: #f87171; }
+    }
+    .question-card { scroll-margin-top: 96px; }
+    .subject-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .subject-card:hover { transform: translateY(-4px); }
+
+    /* Refined academic interface */
+    body { background: #f4f7fb; color: #172033; }
+    header { background: rgba(255,255,255,.97) !important; border-color: #e5eaf2 !important; box-shadow: 0 4px 18px rgba(15,23,42,.045) !important; }
+    .subject-card { border-radius: 22px !important; border-color: #e4eaf2 !important; box-shadow: 0 12px 32px rgba(15,23,42,.06) !important; }
+    .subject-card:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(15,23,42,.09) !important; }
+    #screen-home > div:first-child { margin-bottom: 2.5rem; }
+    #screen-home h2 { letter-spacing: -.04em; }
+    .question-card { border: 1px solid #e4eaf2 !important; border-radius: 18px !important; box-shadow: 0 5px 18px rgba(15,23,42,.035) !important; }
+    #nav-palette-content button { transition: all .16s ease; }
+    button { transition: background-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+    button:active { transform: translateY(1px); }
+    footer { color: #7b8798 !important; }
+\n  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Custom Confirm Modal (No alert/confirm) -->
+  <div id="modal-overlay" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in border border-slate-100">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-indigo-50 text-indigo-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900">Xác nhận</h3>
+          <div id="modal-message" class="mt-2 text-sm text-slate-600 leading-relaxed"></div>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="modal-cancel" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Hủy bỏ</button>
+        <button id="modal-confirm" class="px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Home Link -->
+      <button onclick="goHomeWithCheck()" class="flex items-center gap-3 min-w-0 text-left group">
+        <div id="header-logo" class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="header-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Ôn Thi Cuối Học Kì I — Lớp 12</h1>
+          <p id="header-subtitle" class="hidden">Ôn tập và kiểm tra kiến thức lớp 12</p>
+        </div>
+      </button>
+
+      <!-- Header Right Controls (Exam Mode) -->
+      <div id="header-controls-exam" class="hidden items-center gap-2 sm:gap-2.5 shrink-0">
+        <button onclick="confirmShuffleNewExam()" title="Đổi đề trộn mới" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition hidden sm:flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+          </svg>
+          Đổi đề trộn mới
+        </button>
+        <div id="timer-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 font-mono text-sm sm:text-base font-bold text-slate-800 transition-colors">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timer-display">50:00</span>
+        </div>
+        <button onclick="confirmSubmitExam()" class="px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Nộp bài
+        </button>
+      </div>
+
+      <!-- Header Right Controls (Result Mode) -->
+      <div id="header-controls-result" class="hidden items-center gap-2 shrink-0">
+        <button onclick="goHome()" class="px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          Trang chủ
+        </button>
+        <button onclick="startSubjectExam(state.subject)" class="px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+          </svg>
+          Đổi đề trộn mới
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1: HOME (CHỌN MÔN LUYỆN TẬP)                       -->
+    <!-- ========================================================= -->
+    <section id="screen-home" class="fade-in max-w-5xl mx-auto py-4 sm:py-8">
+      <div class="text-center mb-10 sm:mb-12">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-600 mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Đề thi năm học 2026 – 2027 • Tự động trộn câu hỏi & đáp án
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Luyện tập ôn thi <span class="bg-gradient-to-r from-emerald-600 to-indigo-600 bg-clip-text text-transparent">Cuối Học Kì I</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-500 max-w-2xl mx-auto">
+          Chọn môn học bên dưới để bắt đầu làm bài thi thử 50 phút. Mỗi lượt làm bài, hệ thống sẽ rút ngẫu nhiên câu hỏi và đảo thứ tự đáp án A, B, C, D từ ngân hàng đề gốc.
+        </p>
+      </div>
+
+      <!-- Two Big Subject Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Card 1: KTPL 12 (Teal / Emerald Theme) -->
+        <div class="subject-card bg-white rounded-3xl border border-emerald-100 shadow-lg shadow-emerald-100/50 overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-br from-emerald-500 via-teal-500 to-emerald-600 p-6 sm:p-7 text-white">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z"/>
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold backdrop-blur">Thang điểm 10</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-4">Giáo dục Kinh tế & Pháp luật 12</h3>
+            <p class="text-emerald-50 text-sm mt-1">Ngân hàng tích hợp từ KTPL 1, Mã 102</p>
+          </div>
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">1</span>
+                <span><b>Phần I (6.0đ):</b> Rút ngẫu nhiên <b>24 câu</b> trắc nghiệm (0.25đ/câu), trộn đáp án A/B/C/D.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">2</span>
+                <span><b>Phần II (4.0đ):</b> Rút ngẫu nhiên <b>4 câu</b> Đúng/Sai. Sai 1 ý: -0.5đ • Sai 2 ý: -0.75đ • Sai 3 ý: -0.9đ.</span>
+              </li>
+              <li class="flex items-center gap-2.5 pt-1 text-xs font-medium text-emerald-700">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375"/></svg>
+                <span id="home-ktpl-bank-info">Kho câu hỏi: 48 câu Trắc nghiệm + 6 câu Đúng/Sai</span>
+              </li>
+            </ul>
+            <button onclick="startSubjectExam('ktpl')" class="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-md shadow-emerald-200 transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+              Bắt đầu luyện tập (50 phút)
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Tiếng Anh 12 (Blue / Indigo / Purple Theme) -->
+        <div class="subject-card bg-white rounded-3xl border border-indigo-100 shadow-lg shadow-indigo-100/50 overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 p-6 sm:p-7 text-white">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802"/>
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold backdrop-blur">Form THPT 2025</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-4">Tiếng Anh 12</h3>
+            <p class="text-indigo-100 text-sm mt-1">Ngân hàng tích hợp từ Mã 201 & Mã 202</p>
+          </div>
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">1</span>
+                <span><b>40 câu trắc nghiệm (10.0đ):</b> Rút ngẫu nhiên từ kho câu hỏi (0.25đ/câu), trộn đáp án A/B/C/D.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">2</span>
+                <span><b>Giữ nguyên đoạn văn:</b> Các câu Reading 1 & Reading 2 luôn đính kèm đoạn văn ngữ cảnh dễ đọc.</span>
+              </li>
+              <li class="flex items-center gap-2.5 pt-1 text-xs font-medium text-indigo-700">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375"/></svg>
+                <span id="home-eng-bank-info">Kho câu hỏi: 62 câu Trắc nghiệm chuẩn THPT 2025</span>
+              </li>
+            </ul>
+            <button onclick="startSubjectExam('eng')" class="w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+              Bắt đầu luyện tập (50 phút)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2: EXAM (LÀM BÀI THI)                              -->
+    <!-- ========================================================= -->
+    <section id="screen-exam" class="hidden fade-in">
+      <!-- Top quick actions bar on mobile -->
+      <div class="flex sm:hidden items-center justify-between gap-2 mb-4">
+        <button onclick="goHomeWithCheck()" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl">← Trang chủ</button>
+        <button onclick="confirmShuffleNewExam()" class="px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl">↻ Đổi đề trộn mới</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Questions List -->
+        <div class="lg:col-span-8 xl:col-span-9 space-y-6">
+          <div id="exam-questions-container" class="space-y-5"></div>
+
+          <!-- Bottom Submit Box -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+            <div>
+              <p class="text-sm font-bold text-slate-800">Đã kiểm tra kỹ bài làm?</p>
+              <p id="exam-bottom-progress" class="text-xs text-slate-500 mt-0.5">Hãy xem lại các câu chưa làm trước khi nộp bài.</p>
+            </div>
+            <button onclick="confirmSubmitExam()" class="w-full sm:w-auto px-7 py-3 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition">
+              Nộp bài & Xem kết quả
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Sticky Navigation Palette -->
+        <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-900">Bảng câu hỏi</h3>
+              <span id="nav-progress-text" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">0/0</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+              <div id="nav-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="nav-palette-content"></div>
+
+            <div class="pt-3 mt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] text-slate-600">
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600"></span> Đã làm</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Gắn cờ</div>
+            </div>
+
+            <button onclick="confirmSubmitExam()" class="mt-4 w-full py-2.5 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition">
+              Nộp bài ngay
+            </button>
+            <button onclick="goHomeWithCheck()" class="mt-2 w-full py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+              ← Quay về Trang chủ
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 3: RESULT (KẾT QUẢ & XEM ĐÁP ÁN)                   -->
+    <!-- ========================================================= -->
+    <section id="screen-result" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div id="result-banner" class="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur mb-3">
+                Đã hoàn thành bài luyện tập
+              </span>
+              <h2 id="result-exam-title" class="text-2xl sm:text-3xl font-extrabold">Kết quả bài thi</h2>
+              <p id="result-feedback-text" class="text-white/90 mt-1.5 text-sm sm:text-base"></p>
+            </div>
+            <div class="bg-white/15 backdrop-blur border border-white/25 rounded-2xl px-7 py-5 text-center shrink-0">
+              <p class="text-xs uppercase tracking-wider text-white/80 font-semibold">Tổng điểm</p>
+              <div class="flex items-baseline justify-center gap-1 mt-1">
+                <span id="result-total-score" class="text-5xl font-extrabold tracking-tight">0.00</span>
+                <span class="text-xl font-semibold text-white/80">/10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="result-metrics-grid" class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 bg-white"></div>
+
+        <div class="px-5 sm:px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 bg-white p-1 rounded-xl border border-slate-200">
+            <button id="filter-all-btn" onclick="setResultFilter('all')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white transition">Tất cả</button>
+            <button id="filter-wrong-btn" onclick="setResultFilter('wrong')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition">Chỉ xem câu sai</button>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button onclick="goHome()" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition">Trang chủ</button>
+            <button onclick="startSubjectExam(state.subject)" class="px-5 py-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">Đổi đề trộn mới</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-details-container" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
+      Hệ thống luyện thi cuối học kì I lớp 12 • Tự động trộn câu hỏi & đáp án A, B, C, D sau mỗi lượt thi.
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- EMBEDDED QUESTION BANKS & APPLICATION LOGIC               -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------- READING PASSAGES (TIẾNG ANH 12) ----------------
+    const PASSAGE_ENG_201_R1 = `The Rise of Circular Economy\n\nA circular economy is an economic system aimed at eliminating waste and the continual use of resources. Unlike the traditional linear economy, which follows a 'take-make-dispose' model, the circular model emphasizes reuse, repair, refurbishment, and recycling. By keeping products and materials in use, businesses reduce their reliance on finite resources and lower carbon footprints.\n\nFurthermore, adopting circular practices creates new job opportunities in recycling technologies and sustainable design. Many multinational corporations have already transitioned towards zero-waste manufacturing. Advocates argue that this model is not only environmentally necessary but also economically advantageous in the long run.`;
+
+    const PASSAGE_ENG_201_R2 = `AI and the Future of Work\n\nArtificial Intelligence (AI) is transforming the global workplace at an unprecedented pace. From automated customer service chatbots to sophisticated medical diagnostic algorithms, AI technologies are increasing efficiency across diverse industries. [1] However, this rapid technological shift has sparked widespread concern regarding job displacement.\n\nWhile routine manual and administrative tasks are increasingly automated, AI also generates demand for new specialized roles, such as data scientists, AI ethicists, and machine learning engineers. [2] Consequently, the key to thriving in the future workforce lies in adaptability and lifelong learning.\n\nMoreover, soft skills—including emotional intelligence, critical thinking, complex problem-solving, and interpersonal communication—remain uniquely human capabilities that AI cannot easily replicate. [3] Educators and industry leaders emphasize that future workers must combine technical literacy with strong human-centric skills. [4] By fostering a culture of continuous upskilling, societies can harness the power of AI while safeguarding employment stability.`;
+
+    // ---------------- KTPL 12 QUESTION BANK ----------------
+    const BANK_KTPL_MCQ = [
+      // KTPL 1 (24 câu)
+      { s: 'KTPL 1', q: 'Theo quy định của pháp luật Việt Nam hiện hành, đối tượng tham gia bảo hiểm xã hội bắt buộc bao gồm người lao động làm việc theo', o: ['hợp đồng lao động không xác định thời hạn hoặc hợp đồng lao động có thời hạn từ đủ 1 tháng trở lên.', 'hợp đồng thỏa thuận miệng không qua đăng ký lao động.', 'hình thức lao động tự do không chịu sự quản lý của doanh nghiệp.', 'công việc theo mùa vụ ngắn hạn dưới 14 ngày.'], a: 0 },
+      { s: 'KTPL 1', q: 'Loại hình bảo hiểm nào sau đây do Nhà nước tổ chức thực hiện nhằm bù đắp hoặc thay thế một phần thu nhập của người lao động khi họ bị giảm hoặc mất thu nhập do ốm đau, thai sản, tai nạn lao động, bệnh nghề nghiệp, hết tuổi lao động?', o: ['Bảo hiểm thương mại.', 'Bảo hiểm xã hội.', 'Bảo hiểm tài sản.', 'Bảo hiểm trách nhiệm dân sự.'], a: 1 },
+      { s: 'KTPL 1', q: 'Đối với các doanh nghiệp sản xuất kinh doanh, việc tham gia bảo hiểm tài sản và bảo hiểm trách nhiệm dân sự có vai trò quan trọng nào sau đây?', o: ['Giúp doanh nghiệp kịp thời khắc phục tổn thất tài chính khi gặp rủi ro bất ngờ, nhanh chóng ổn định và duy trì hoạt động sản xuất.', 'Đảm bảo doanh nghiệp thu được lợi nhuận kinh doanh tối đa trong mọi hoàn cảnh.', 'Thay thế hoàn toàn mọi hoạt động quản trị rủi ro nội bộ của doanh nghiệp.', 'Giúp doanh nghiệp không phải thực hiện nghĩa vụ nộp thuế cho Nhà nước.'], a: 0 },
+      { s: 'KTPL 1', q: 'Xét trên phạm vi toàn bộ nền kinh tế, các quỹ bảo hiểm huy động đóng góp từ người tham gia có vai trò kinh tế nào sau đây?', o: ['Tăng tỉ lệ thất nghiệp và lạm phát trong nền kinh tế.', 'Tạo nguồn vốn đầu tư tạm thời rảnh rỗi góp phần phát triển kinh tế - xã hội và giảm gánh nặng cho ngân sách nhà nước.', 'Triệt tiêu hoàn toàn mọi rủi ro thiên tai và dịch bệnh trong đời sống.', 'Thay thế các chính sách phát triển hạ tầng của quốc gia.'], a: 1 },
+      { s: 'KTPL 1', q: 'An sinh xã hội được hiểu là hệ thống các chính sách, chương trình do Nhà nước và các nguồn lực xã hội thực hiện nhằm', o: ['hạn chế, phòng ngừa và khắc phục rủi ro cho mọi thành viên trong cộng đồng khi bị giảm hoặc mất thu nhập, bảo đảm đời sống tối thiểu.', 'phân chia bình đẳng tuyệt đối toàn bộ tài sản và của cải xã hội cho người dân.', 'tài trợ toàn bộ chi phí sinh hoạt hàng ngày cho tất cả công dân mà không cần điều kiện.', 'miễn trừ mọi trách nhiệm pháp lý cho các đối tượng yếu thế trong xã hội.'], a: 0 },
+      { s: 'KTPL 1', q: 'Chính sách an sinh xã hội nào sau đây trực tiếp hỗ trợ người lao động chủ động nâng cao cơ hội tìm kiếm việc làm, tăng thu nhập và giảm nghèo bền vững?', o: ['Chính sách tư vấn, giới thiệu việc làm, đào tạo nghề và cho vay vốn ưu đãi tạo việc làm.', 'Chính sách phát hành tem phiếu hàng hóa tiêu dùng miễn phí.', 'Chính sách trợ cấp tiền mặt cố định hàng tháng cho tất cả công dân trưởng thành.', 'Chính sách hỗ trợ nâng hạng doanh nghiệp vừa và nhỏ.'], a: 0 },
+      { s: 'KTPL 1', q: 'Trong hệ thống an sinh xã hội ở nước ta hiện nay, các dịch vụ xã hội cơ bản tối thiểu mà Nhà nước hướng tới bảo đảm cho người dân bao gồm', o: ['giáo dục tối thiểu, y tế, nhà ở, nước sạch và thông tin.', 'du lịch nghỉ dưỡng, giải trí cao cấp, mua sắm hàng hiệu.', 'đào tạo du học, tín dụng chứng khoán, bất động sản.', 'dịch vụ bảo vệ tư nhân, giao thông hàng không, viễn thông quốc tế.'], a: 0 },
+      { s: 'KTPL 1', q: 'Việc Nhà nước trích ngân sách kịp thời cứu trợ lương thực, thực phẩm, thuốc men và hỗ trợ kinh phí sửa chữa nhà ở cho nhân dân vùng bị thiên tai, lũ lụt là biểu hiện của chính sách an sinh xã hội nào?', o: ['Chính sách trợ giúp xã hội đột xuất.', 'Chính sách bảo hiểm thương mại phi nhân thọ.', 'Chính sách hỗ trợ việc làm dài hạn.', 'Chính sách bảo hiểm thất nghiệp bắt buộc.'], a: 0 },
+      { s: 'KTPL 1', q: 'Một trong những vai trò quan trọng của hệ thống an sinh xã hội đối với sự phát triển xã hội là', o: ['góp phần giảm thiểu rủi ro, thu hẹp khoảng cách giàu nghèo và củng cố sự ổn định, đồng thuận xã hội.', 'xóa bỏ tính cạnh tranh lành mạnh trong nền kinh tế thị trường.', 'triệt tiêu động lực làm giàu chính đáng của các cá nhân và doanh nghiệp.', 'gia tăng sự phụ thuộc thụ động của người dân vào ngân sách nhà nước.'], a: 0 },
+      { s: 'KTPL 1', q: 'Phát biểu nào sau đây thể hiện ĐÚNG mối quan hệ giữa phát triển kinh tế và chính sách an sinh xã hội?', o: ['Phát triển kinh tế tạo nguồn lực vật chất để thực hiện an sinh xã hội; ngược lại, an sinh xã hội tạo nguồn nhân lực khỏe mạnh, thúc đẩy kinh tế phát triển bền vững.', 'An sinh xã hội chỉ là khoản chi phí gánh nặng làm suy giảm tốc độ tăng trưởng kinh tế.', 'Chỉ cần tập trung tăng trưởng kinh tế, an sinh xã hội sẽ tự động hoàn thiện mà không cần chính sách của Nhà nước.', 'An sinh xã hội là mục tiêu duy nhất, tăng trưởng kinh tế không có vai trò đối với tiến bộ xã hội.'], a: 0 },
+      { s: 'KTPL 1', q: 'Trong hệ thống an sinh xã hội, nhóm chính sách bảo hiểm (BHXH, BHYT, BHTN) giữ vai trò trụ cột vì chính sách này giúp người tham gia', o: ['chủ động chia sẻ rủi ro, bù đắp thu nhập khi gặp sự cố trên cơ sở có đóng góp và sự san sẻ của cộng đồng.', 'nhận tiền hỗ trợ từ Nhà nước mà không cần có bất kỳ nghĩa vụ đóng góp hay điều kiện nào.', 'đầu tư tài chính để kiếm lợi nhuận sinh lời cao trong thời gian ngắn.', 'miễn trừ toàn bộ nghĩa vụ nộp thuế thu nhập cá nhân.'], a: 0 },
+      { s: 'KTPL 1', q: 'Kế hoạch kinh doanh được hiểu là bản trình bày', o: ['ý tưởng kinh doanh và cách thức thực hiện hóa ý tưởng đó trong một khoảng thời gian nhất định nhằm đạt được mục tiêu đề ra.', 'toàn bộ lịch sử thành lập và quá trình phát triển của một tập đoàn kinh tế.', 'các văn bản quy phạm pháp luật điều chỉnh hoạt động thương mại.', 'danh sách khách hàng thân thiết và bảng báo giá chi tiết sản phẩm.'], a: 0 },
+      { s: 'KTPL 1', q: 'Việc lập kế hoạch kinh doanh mang lại lợi ích cơ bản nào sau đây cho chủ thể kinh doanh?', o: ['Giúp xác định rõ mục tiêu, lộ trình, phân bổ hiệu quả nguồn lực và chủ động ứng phó với các rủi ro thị trường.', 'Đảm bảo 100% doanh nghiệp thu được lợi nhuận tuyệt đối mà không gặp thất bại.', 'Miễn trừ hoàn toàn trách nhiệm pháp lý khi doanh nghiệp vi phạm quy định kinh doanh.', 'Thay thế Giấy chứng nhận đăng ký doanh nghiệp do cơ quan nhà nước cấp.'], a: 0 },
+      { s: 'KTPL 1', q: 'Trong quy trình lập kế hoạch kinh doanh, bước đầu tiên có ý nghĩa quyết định định hướng hoạt động kinh doanh là', o: ['Lựa chọn và xác định ý tưởng kinh doanh.', 'Phân tích đối thủ cạnh tranh trên thị trường.', 'Xây dựng kế hoạch tài chính chi tiết.', 'Đánh giá kết quả kinh doanh định kỳ.'], a: 0 },
+      { s: 'KTPL 1', q: 'Khi tiến hành phân tích các điều kiện thực hiện ý tưởng kinh doanh, chủ thể kinh doanh cần tập trung nghiên cứu các yếu tố cốt lõi nào?', o: ['Nhu cầu thị trường, khách hàng mục tiêu, đối thủ cạnh tranh, nguồn lực nội bộ (vốn, nhân sự) và yếu tố pháp lý.', 'Sở thích cá nhân của nhà quản lý mà không cần quan tâm đến người tiêu dùng.', 'Tình hình biến động địa chính trị tại các quốc gia không liên quan.', 'Lịch sử hình thành của các ngành nghề truyền thống thời cổ đại.'], a: 0 },
+      { s: 'KTPL 1', q: 'Nội dung nào sau đây giải thích sự cần thiết của việc phân tích rủi ro và xây dựng phương án dự phòng trong kế hoạch kinh doanh?', o: ['Giúp doanh nghiệp chủ động ứng phó, giảm thiểu tổn thất khi gặp biến động bất lợi (tăng giá nguyên liệu, sự cố thị trường).', 'Loại bỏ triệt để mọi đối thủ cạnh tranh hiện hữu trên thị trường.', 'Che giấu tình hình tài chính thực tế của doanh nghiệp trước các nhà đầu tư.', 'Kéo dài tiến độ thực hiện dự án mà không cần lý do.'], a: 0 },
+      { s: 'KTPL 1', q: 'Khi xây dựng mục tiêu kinh doanh trong bản kế hoạch kinh doanh, chủ thể kinh doanh cần đảm bảo yêu cầu nào để mục tiêu có tính khả thi?', o: ['Mục tiêu phải cụ thể, rõ ràng, đo lường được, phù hợp với năng lực nguồn lực và có thời hạn hoàn thành.', 'Mục tiêu mơ hồ, chung chung và đặt ra mức lợi nhuận phi thực tế.', 'Mục tiêu thay đổi liên tục hàng ngày theo ngẫu hứng của chủ doanh nghiệp.', 'Mục tiêu phải sao chép nguyên mẫu từ các tập đoàn đa quốc gia.'], a: 0 },
+      { s: 'KTPL 1', q: 'Trách nhiệm xã hội của doanh nghiệp (CSR) là toàn bộ trách nhiệm bắt buộc và tự nguyện mà doanh nghiệp thực hiện đối với', o: ['xã hội, cộng đồng, người lao động, khách hàng và môi trường thông qua các chính sách và hành động cụ thể.', 'riêng các cổ đông lớn để tối đa hóa mức chia cổ tức.', 'các cơ quan quản lý nhà nước để tránh bị thanh tra kiểm tra.', 'các tổ chức tài chính quốc tế nhằm xin hỗ trợ vốn vay không hoàn lại.'], a: 0 },
+      { s: 'KTPL 1', q: 'Hành vi nào sau đây của doanh nghiệp thể hiện việc thực hiện trách nhiệm pháp lý trong trách nhiệm xã hội?', o: ['Nộp thuế đầy đủ đúng hạn, tuân thủ pháp luật về bảo vệ môi trường và bảo đảm an toàn lao động.', 'Trích quỹ từ thiện ủng hộ xây dựng nhà tình nghĩa cho hộ nghèo.', 'Tổ chức hội thao giải trí cho nhân viên trong công ty.', 'Áp dụng mô hình kinh doanh chưa được pháp luật cho phép.'], a: 0 },
+      { s: 'KTPL 1', q: 'Hoạt động doanh nghiệp trích lợi nhuận tài trợ học bổng cho học sinh nghèo vượt khó, hỗ trợ đồng bào bị thiên tai lũ lụt thuộc hình thức trách nhiệm xã hội nào?', o: ['Trách nhiệm nhân văn (từ thiện).', 'Trách nhiệm kinh tế.', 'Trách nhiệm pháp lý.', 'Trách nhiệm hành chính.'], a: 0 },
+      { s: 'KTPL 1', q: 'Doanh nghiệp đảm bảo sản xuất kinh doanh có hiệu quả, tạo việc làm, duy trì thu nhập ổn định cho người lao động và cung ứng sản phẩm an toàn, chất lượng là thể hiện', o: ['Trách nhiệm kinh tế của doanh nghiệp.', 'Trách nhiệm đạo đức cá nhân.', 'Trách nhiệm từ thiện tự nguyện.', 'Trách nhiệm hỗ trợ quốc tế.'], a: 0 },
+      { s: 'KTPL 1', q: 'Việc tích cực thực hiện trách nhiệm xã hội mang lại lợi ích trực tiếp nào sau đây đối với bản thân doanh nghiệp?', o: ['Nâng cao uy tín, hình ảnh thương hiệu, tăng niềm tin của khách hàng và gia tăng lợi thế cạnh tranh trên thị trường.', 'Giúp doanh nghiệp được miễn đóng bảo hiểm xã hội cho người lao động.', 'Loại bỏ nghĩa vụ tuân thủ các tiêu chuẩn môi trường của Nhà nước.', 'Đảm bảo doanh nghiệp độc quyền hoàn toàn trên thị trường.'], a: 0 },
+      { s: 'KTPL 1', q: 'Đối với cộng đồng và xã hội, việc các doanh nghiệp thực hiện tốt trách nhiệm xã hội có ý nghĩa quan trọng nào?', o: ['Góp phần thúc đẩy phát triển bền vững, giải quyết các thách thức xã hội và nâng cao chất lượng cuộc sống nhân dân.', 'Gia tăng chi phí sinh hoạt cho người tiêu dùng.', 'Làm suy giảm uy tín của các tổ chức xã hội.', 'Thay thế hoàn toàn vai trò quản lý của Nhà nước.'], a: 0 },
+      { s: 'KTPL 1', q: 'Điểm khác nhau cơ bản giữa trách nhiệm pháp lý và trách nhiệm đạo đức/nhân văn của doanh nghiệp đối với xã hội là gì?', o: ['Trách nhiệm pháp lý mang tính bắt buộc do pháp luật quy định; trách nhiệm đạo đức/nhân văn mang tính tự nguyện xuất phát từ đạo đức kinh doanh.', 'Trách nhiệm pháp lý do doanh nghiệp tự nguyện chọn; trách nhiệm đạo đức do Nhà nước bắt buộc.', 'Trách nhiệm pháp lý chỉ áp dụng cho doanh nghiệp nhà nước; trách nhiệm đạo đức áp dụng cho doanh nghiệp tư nhân.', 'Trách nhiệm pháp lý không tốn chi phí; trách nhiệm đạo đức làm tổn hại kinh tế.'], a: 0 },
+
+      // Mã 102 (24 câu)
+      { s: 'Mã 102', q: 'Theo quy định của pháp luật, đối tượng tham gia bảo hiểm xã hội tự nguyện bao gồm công dân Việt Nam từ đủ 15 tuổi trở lên và', o: ['không thuộc diện tham gia bảo hiểm xã hội bắt buộc.', 'đang làm việc theo hợp đồng lao động không xác định thời hạn.', 'đã nghỉ hưu và đang hưởng lương hưu hàng tháng.', 'thuộc lực lượng vũ trang nhân dân.'], a: 0 },
+      { s: 'Mã 102', q: 'Loại hình bảo hiểm thương mại nào nhằm bồi thường thiệt hại tài chính cho người mua khi xảy ra sự cố đối với tài sản, nhà xưởng, hàng hóa?', o: ['Bảo hiểm tài sản và thiệt hại.', 'Bảo hiểm nhân thọ tử kỳ.', 'Bảo hiểm y tế toàn dân.', 'Bảo hiểm thất nghiệp bắt buộc.'], a: 0 },
+      { s: 'Mã 102', q: 'Đối với người dân, bảo hiểm y tế (BHYT) giữ vai trò trực tiếp nào sau đây khi họ không may gặp ốm đau, tai nạn?', o: ['Chia sẻ chi phí khám chữa bệnh, giảm gánh nặng tài chính cho bản thân và gia đình.', 'Đảm bảo hoàn lại toàn bộ số tiền tiết kiệm đã đầu tư.', 'Chi trả tiền lương cố định hàng tháng trong thời gian điều trị.', 'Miễn trừ hoàn toàn nghĩa vụ chấp hành quy định an toàn giao thông.'], a: 0 },
+      { s: 'Mã 102', q: 'Việc mở rộng diện bao phủ bảo hiểm xã hội trong toàn dân có ý nghĩa kinh tế - xã hội quan trọng nào?', o: ['Củng cố hệ thống an sinh, giúp người dân bảo đảm đời sống khi hết tuổi lao động.', 'Triệt tiêu hoàn toàn tính cạnh tranh giữa các doanh nghiệp bảo hiểm.', 'Thay thế các hình thức đầu tư tài chính cá nhân khác.', 'Giảm bớt nghĩa vụ nộp thuế thu nhập của các công ty đa quốc gia.'], a: 0 },
+      { s: 'Mã 102', q: 'Trong các dịch vụ xã hội cơ bản, việc Nhà nước mở rộng mạng lưới viễn thông và internet đến vùng sâu vùng xa nhằm bảo đảm quyền tiếp cận dịch vụ nào?', o: ['Dịch vụ thông tin.', 'Dịch vụ nhà ở xã hội.', 'Dịch vụ nước sạch.', 'Dịch vụ y tế dự phòng.'], a: 0 },
+      { s: 'Mã 102', q: 'Chính sách trợ cấp tiền mặt hàng tháng cho người cao tuổi từ đủ 80 tuổi trở lên không có lương hưu thuộc nhóm chính sách an sinh xã hội nào?', o: ['Chính sách trợ giúp xã hội thường xuyên.', 'Chính sách bảo hiểm thất nghiệp.', 'Chính sách hỗ trợ việc làm chủ động.', 'Chính sách bảo hiểm thương mại tự nguyện.'], a: 0 },
+      { s: 'Mã 102', q: 'Nhà nước triển khai chương trình miễn giảm tiền điện, nước sinh hoạt cho các hộ nghèo, hộ cận nghèo nhằm thực hiện chính sách an sinh xã hội nào?', o: ['Chính sách bảo đảm các dịch vụ xã hội cơ bản.', 'Chính sách tín dụng ngân hàng thương mại.', 'Chính sách trợ giúp xã hội đột xuất.', 'Chính sách bảo hiểm nhân thọ phi lợi nhuận.'], a: 0 },
+      { s: 'Mã 102', q: 'Chính sách hỗ trợ thanh niên nông thôn vay vốn ưu đãi để lập nghiệp và mở rộng mô hình sản xuất có vai trò trực tiếp nào đối với an sinh xã hội?', o: ['Tạo việc làm, gia tăng thu nhập và hỗ trợ giảm nghèo chủ động, bền vững.', 'Thay thế toàn bộ hệ thống cứu trợ thiên tai của Nhà nước.', 'Bảo đảm tất cả người lao động đều làm việc trong cơ quan nhà nước.', 'Xóa bỏ hoàn toàn khoảng cách chênh lệch vùng miền trong 1 năm.'], a: 0 },
+      { s: 'Mã 102', q: 'Mối quan hệ giữa tăng trưởng kinh tế và việc thực hiện chính sách an sinh xã hội được thể hiện đúng ở phát biểu nào?', o: ['Tăng trưởng kinh tế tạo nguồn lực vật chất để thực hiện an sinh; an sinh xã hội tạo nguồn nhân lực khỏe mạnh thúc đẩy kinh tế phát triển.', 'An sinh xã hội chỉ là khoản chi phí gánh nặng cản trở sự tăng trưởng kinh tế.', 'Chỉ cần tập trung tăng trưởng kinh tế mà không cần xây dựng chính sách an sinh xã hội.', 'An sinh xã hội độc lập hoàn toàn và không phụ thuộc vào quy mô nền kinh tế.'], a: 0 },
+      { s: 'Mã 102', q: 'Mục tiêu bao trùm của hệ thống an sinh xã hội ở Việt Nam là nhằm', o: ['bảo đảm mức sống tối thiểu và không ngừng cải thiện chất lượng cuộc sống cho toàn thể nhân dân.', 'bảo đảm lợi nhuận tối đa cho các tập đoàn kinh tế tư nhân.', 'phân chia bình đẳng tuyệt đối sản phẩm tiêu dùng cho mọi gia đình.', 'xóa bỏ mọi hình thức sở hữu tư nhân về tài liệu sản xuất.'], a: 0 },
+      { s: 'Mã 102', q: 'Nghĩa vụ đóng bảo hiểm xã hội bắt buộc đối với người lao động làm việc theo hợp đồng lao động thuộc trách nhiệm của những chủ thể nào?', o: ['Cả người lao động và người sử dụng lao động.', 'Duy nhất người lao động tự đóng.', 'Duy nhất Nhà nước chi trả từ ngân sách.', 'Các quỹ từ thiện tư nhân.'], a: 0 },
+      { s: 'Mã 102', q: 'Trong quy trình lập kế hoạch kinh doanh, khâu xác định chân dung khách hàng mục tiêu và nghiên cứu quy mô thị trường thuộc bước nào?', o: ['Phân tích các điều kiện thực hiện ý tưởng kinh doanh.', 'Lựa chọn và xác định ý tưởng kinh doanh ban đầu.', 'Đánh giá kết quả kinh doanh sau 5 năm.', 'Đăng ký thành lập doanh nghiệp tại Sở Kế hoạch và Đầu tư.'], a: 0 },
+      { s: 'Mã 102', q: 'Yếu tố nào sau đây KHÔNG thuộc nhóm nguồn lực nội bộ doanh nghiệp cần phân tích khi lập kế hoạch kinh doanh?', o: ['Biến động lãi suất tiền gửi của Ngân hàng Trung ương.', 'Năng lực tài chính và nguồn vốn hiện có.', 'Trình độ chuyên môn của đội ngũ nhân sự.', 'Cơ sở vật chất, máy móc và công nghệ sản xuất.'], a: 0 },
+      { s: 'Mã 102', q: 'Việc lập kế hoạch tài chính trong bản kế hoạch kinh doanh giúp chủ doanh nghiệp', o: ['dự toán chính xác nguồn vốn, chi phí, doanh thu dự kiến và điểm hòa vốn của dự án.', 'đảm bảo 100% không bao giờ gặp phải rủi ro thua lỗ.', 'miễn nộp các loại thuế doanh nghiệp cho ngân sách nhà nước.', 'sao chép nguyên mẫu mô hình tài chính của đối thủ cạnh tranh.'], a: 0 },
+      { s: 'Mã 102', q: 'Mục tiêu kinh doanh được xây dựng theo chuẩn SMART bắt buộc phải đảm bảo thuộc tính nào sau đây?', o: ['Cụ thể, đo lường được, khả thi, thực tế và có thời hạn hoàn thành.', 'Mơ hồ, tổng quát và hướng tới lợi nhuận vô tận.', 'Không có mốc thời gian hoàn thành cụ thể.', 'Tuyệt đối không được phép điều chỉnh trong mọi tình huống.'], a: 0 },
+      { s: 'Mã 102', q: 'Vì sao khi lập kế hoạch kinh doanh, chủ thể kinh doanh phải đánh giá kỹ lưỡng các đối thủ cạnh tranh hiện hữu trên thị trường?', o: ['Để nhận diện điểm mạnh, điểm yếu của đối thủ, từ đó xác định lợi thế cạnh tranh của sản phẩm mình.', 'Để tìm cách triệt tiêu hoặc ngăn cản hoạt động hợp pháp của đối thủ.', 'Đảm bảo doanh nghiệp độc quyền hoàn toàn cung ứng hàng hóa.', 'Vì đây là thủ tục bắt buộc để xin giấy phép môi trường.'], a: 0 },
+      { s: 'Mã 102', q: 'Kế hoạch nhân sự trong bản kế hoạch kinh doanh có nhiệm vụ chính là', o: ['xác định số lượng, vị trí làm việc, yêu cầu kỹ năng và dự toán chi phí tiền lương cho bộ máy.', 'dự báo biến động tỷ giá hối đoái quốc tế.', 'tính toán chi phí nguyên vật liệu đầu vào.', 'tìm kiếm mặt bằng thuê nhà xưởng sản xuất.'], a: 0 },
+      { s: 'Mã 102', q: 'Hành vi doanh nghiệp minh bạch thông tin sản phẩm, niêm yết giá công khai và không gian lận thương mại là biểu hiện của', o: ['trách nhiệm đạo đức trong kinh doanh.', 'trách nhiệm từ thiện tự nguyện.', 'trách nhiệm hỗ trợ quốc tế.', 'trách nhiệm bảo hiểm bắt buộc.'], a: 0 },
+      { s: 'Mã 102', q: 'Doanh nghiệp đầu tư xây dựng hệ thống xử lý khí thải đạt chuẩn môi trường trước khi xả ra không khí là thực hiện trách nhiệm nào?', o: ['Trách nhiệm pháp lý của doanh nghiệp.', 'Trách nhiệm nhân văn tự nguyện.', 'Trách nhiệm quảng bá thương hiệu.', 'Trách nhiệm trợ giúp đột xuất.'], a: 0 },
+      { s: 'Mã 102', q: 'Trách nhiệm kinh tế của doanh nghiệp đối với xã hội được thể hiện qua hoạt động nào sau đây?', o: ['Sản xuất kinh doanh đạt hiệu quả, tạo việc làm và duy trì thu nhập cho người lao động.', 'Tài trợ chi phí cho các giải đấu thể thao chuyên nghiệp.', 'Ủng hộ kinh phí khắc phục thiên tai lũ lụt.', 'Tham gia các hoạt động tư vấn tâm lý học đường.'], a: 0 },
+      { s: 'Mã 102', q: 'Doanh nghiệp duy trì môi trường làm việc an toàn, trang bị đầy đủ bảo hộ lao động cho công nhân là thể hiện trách nhiệm đối với đối tượng nào?', o: ['Người lao động trong doanh nghiệp.', 'Các nhà cung ứng nguyên liệu.', 'Khách hàng tiêu dùng cuối cùng.', 'Các đối thủ cạnh tranh cùng ngành.'], a: 0 },
+      { s: 'Mã 102', q: 'Lợi ích trực tiếp lớn nhất mà việc thực hiện tốt trách nhiệm xã hội mang lại cho doanh nghiệp là', o: ['nâng cao uy tín thương hiệu, củng cố lòng tin của khách hàng và gia tăng lợi thế cạnh tranh.', 'được Nhà nước miễn nộp thuế thu nhập doanh nghiệp vĩnh viễn.', 'được quyền tự định giá hàng hóa mà không theo quy luật thị trường.', 'không cần đóng BHXH cho người lao động.'], a: 0 },
+      { s: 'Mã 102', q: 'Đối với cộng đồng xã hội, việc các doanh nghiệp tích cực tham gia các hoạt động bảo vệ môi trường có ý nghĩa gì?', o: ['Góp phần giảm thiểu ô nhiễm, bảo vệ hệ sinh thái và thúc đẩy phát triển bền vững.', 'Tăng chi phí tiêu dùng của người dân đối với sản phẩm.', 'Làm suy giảm nguồn thu ngân sách địa phương.', 'Loại bỏ vai trò kiểm tra của cơ quan quản lý nhà nước.'], a: 0 },
+      { s: 'Mã 102', q: 'Điểm khác biệt cơ bản giữa trách nhiệm đạo đức và trách nhiệm nhân văn của doanh nghiệp là gì?', o: ['Trách nhiệm đạo đức gắn với các chuẩn mực ứng xử nghề nghiệp; trách nhiệm nhân văn mang tính từ thiện tự nguyện vì cộng đồng.', 'Trách nhiệm đạo đức do Nhà nước bắt buộc; trách nhiệm nhân văn do doanh nghiệp tự đặt ra.', 'Trách nhiệm đạo đức chỉ áp dụng cho giám đốc; trách nhiệm nhân văn áp dụng cho nhân viên.', 'Trách nhiệm đạo đức làm tốn kém ngân sách; trách nhiệm nhân văn tạo ra lợi nhuận trực tiếp.'], a: 0 }
+    ];
+
+    const BANK_KTPL_TF = [
+      {
+        s: 'KTPL 1',
+        q: 'Anh H là công nhân làm việc theo hợp đồng lao động 3 năm tại Công ty Cổ phần Sản xuất X, được đóng BHXH, BHYT, BHTN và tự nguyện mua bảo hiểm nhân thọ của Công ty Z.',
+        st: [
+          'BHXH bắt buộc, BHYT và BHTN là các loại hình bảo hiểm do Nhà nước tổ chức thực hiện nhằm bảo đảm an sinh xã hội cho người lao động.',
+          'Việc anh H tự nguyện ký hợp đồng bảo hiểm nhân thọ với Công ty Z là hình thức bảo hiểm thương mại dựa trên nguyên tắc tự nguyện thỏa thuận giữa hai bên.',
+          'Nếu anh H không may gặp tai nạn lao động làm suy giảm 30% khả năng lao động, anh chỉ được nhận bồi thường từ Công ty Z chứ không được hưởng bất kỳ chế độ nào từ Quỹ BHXH.',
+          'Việc kết hợp tham gia cả bảo hiểm bắt buộc và bảo hiểm thương mại giúp người lao động nâng cao năng lực khắc phục tổn thất tài chính khi xảy ra biến cố.'
+        ],
+        a: ['D', 'D', 'S', 'D']
+      },
+      {
+        s: 'KTPL 1',
+        q: 'Tỉnh K ban hành Đề án phát triển an sinh xã hội giai đoạn 2026–2030: đào tạo nghề miễn phí và cho vay vốn ưu đãi; cấp thẻ BHYT miễn phí cho 100% hộ nghèo; trợ cấp hàng tháng cho người cao tuổi từ đủ 80 tuổi không có lương hưu.',
+        st: [
+          'Các khóa đào tạo nghề miễn phí và cho vay vốn ưu đãi lập nghiệp thuộc nhóm chính sách hỗ trợ việc làm, thu nhập và giảm nghèo.',
+          'Cấp thẻ BHYT miễn phí cho hộ nghèo và trợ cấp hàng tháng cho người cao tuổi là sự kết hợp giữa chính sách bảo hiểm xã hội và chính sách bảo đảm các dịch vụ xã hội cơ bản.',
+          'Chính sách an sinh xã hội chỉ mang tính chất cứu trợ thụ động, làm gia tăng gánh nặng ngân sách mà không tạo động lực phát triển kinh tế - xã hội.',
+          'Để hệ thống an sinh xã hội phát huy hiệu quả lâu dài, mỗi công dân cần chủ động tham gia lao động, tự giác đóng BHXH và không trông chờ, ỷ lại vào hỗ trợ của Nhà nước.'
+        ],
+        a: ['D', 'D', 'S', 'D']
+      },
+      {
+        s: 'KTPL 1',
+        q: 'Chị N dự định mở cơ sở chế biến mứt hoa quả sấy, tiến hành khảo sát nhu cầu thực phẩm sạch, tính toán chi phí đầu tư, dự báo rủi ro biến động giá để lập quỹ dự phòng.',
+        st: [
+          'Khảo sát nhu cầu tiêu dùng và tính toán các chi phí đầu tư là các nội dung thuộc bước phân tích các điều kiện thực hiện ý tưởng kinh doanh.',
+          'Kế hoạch kinh doanh của chị N chỉ cần tập trung vào khâu tiếp thị và bán hàng, việc dự báo rủi ro biến động giá là không cần thiết.',
+          'Việc xây dựng bản kế hoạch kinh doanh chi tiết giúp chị N xác định lộ trình rõ ràng, chủ động phân bổ nguồn vốn và giảm thiểu rủi ro thất bại.',
+          'Khi giá nguyên liệu hoa quả tăng đột biến do thiên tai, chị N phải kiên quyết giữ nguyên 100% các mục tiêu trong kế hoạch ban đầu mà không được điều chỉnh.'
+        ],
+        a: ['D', 'S', 'D', 'S']
+      },
+      {
+        s: 'KTPL 1',
+        q: 'Công ty Cổ phần Thực phẩm S nộp thuế đầy đủ, xử lý nước thải đạt chuẩn, đóng BHXH cho 100% công nhân, trích 2% lợi nhuận tài trợ học bổng và xây nhà đại đoàn kết.',
+        st: [
+          'Việc Công ty S nộp thuế đầy đủ, đóng BHXH cho công nhân và xử lý nước thải đạt chuẩn thể hiện trách nhiệm pháp lý.',
+          'Trích lợi nhuận tài trợ học bổng và xây dựng nhà đại đoàn kết cho người nghèo là trách nhiệm nhân văn (từ thiện).',
+          'Doanh nghiệp chỉ cần tập trung thực hiện trách nhiệm kinh tế để tối đa hóa lợi nhuận, việc thực hiện trách nhiệm với môi trường và cộng đồng là không cần thiết.',
+          'Thực hiện tốt trách nhiệm xã hội giúp Công ty S gia tăng uy tín thương hiệu, tạo dựng niềm tin với người tiêu dùng và đóng góp vào phát triển bền vững.'
+        ],
+        a: ['D', 'D', 'S', 'D']
+      },
+      {
+        s: 'Mã 102',
+        q: 'Chị M là nhân viên văn phòng ký hợp đồng không xác định thời hạn tại Công ty K, tham gia BHXH, BHYT, BHTN và tự mua thêm gói bảo hiểm sức khỏe cá nhân.',
+        st: [
+          'BHXH bắt buộc, BHYT và BHTN mà chị M tham gia là các chính sách an sinh xã hội do Nhà nước tổ chức thực hiện.',
+          'Gói bảo hiểm sức khỏe cá nhân chị M mua bổ sung thuộc loại hình bảo hiểm thương mại phi nhân thọ.',
+          'Khi chị M điều trị ngoại trú do bệnh thông thường, gói bảo hiểm thương mại sẽ thay thế hoàn toàn mọi trợ cấp của BHYT Nhà nước.',
+          'Việc chủ động kết hợp giữa bảo hiểm nhà nước và bảo hiểm thương mại giúp người lao động tăng cường khả năng bảo vệ tài chính trước rủi ro sức khỏe.'
+        ],
+        a: ['D', 'D', 'S', 'D']
+      },
+      {
+        s: 'Mã 102',
+        q: 'Huyện vùng cao D triển khai dự án hỗ trợ đồng bào dân tộc thiểu số: hướng dẫn kỹ thuật trồng trọt, dạy nghề thổ cẩm miễn phí, trợ cấp đột xuất cho hộ bị sạt lở đất do mưa bão.',
+        st: [
+          'Việc hướng dẫn kỹ thuật nông nghiệp và dạy nghề miễn phí thuộc nhóm chính sách hỗ trợ việc làm, thu nhập và giảm nghèo.',
+          'Trợ cấp kinh phí cho các hộ bị sạt lở đất do bão lũ thuộc nhóm chính sách trợ giúp xã hội đột xuất.',
+          'Mọi khoản trợ cấp xã hội của Nhà nước đều mang tính chất ỷ lại, khiến người dân giảm động lực vươn lên thoát nghèo.',
+          'Chính sách an sinh xã hội được thực hiện hiệu quả sẽ góp phần thu hẹp khoảng cách phát triển giữa các vùng miền.'
+        ],
+        a: ['D', 'D', 'S', 'D']
+      }
+    ];
+
+    // ---------------- TIẾNG ANH 12 QUESTION BANK ----------------
+    const BANK_ENG = [
+      // Mã 201 (40 câu)
+      { s: 'Mã 201', q: 'Living a zero-waste lifestyle means reducing the amount of rubbish we ______ every day.', o: ['create', 'generate', 'construct', 'manufacture'], a: 1 },
+      { s: 'Mã 201', q: 'Many young people are now choosing reusable bags ______ single-use plastics.', o: ['in spite of', 'instead of', 'on account of', 'with regard to'], a: 1 },
+      { s: 'Mã 201', q: 'If everyone ______ small changes, the impact on the environment would be huge.', o: ['makes', 'made', 'has made', 'will make'], a: 1 },
+      { s: 'Mã 201', q: 'By upcycling old items, households can save money and prevent waste from ______ landfills.', o: ['reaching', 'arriving', 'entering', 'approaching'], a: 0 },
+      { s: 'Mã 201', q: 'Solar panels are becoming increasingly ______ for families seeking sustainable energy.', o: ['afford', 'affordability', 'affordable', 'affordably'], a: 2 },
+      { s: 'Mã 201', q: 'Local councils strongly encourage citizens to ______ recyclable materials strictly.', o: ['sort out', 'give up', 'carry on', 'turn off'], a: 0 },
+      { s: 'Mã 201', q: 'AI tools can help employees complete repetitive tasks more ______.', o: ['efficient', 'efficiency', 'efficiently', 'inefficient'], a: 2 },
+      { s: 'Mã 201', q: 'Worker who adopt digital skills early will have an advantage ______ others in the job market.', o: ['over', 'on', 'with', 'to'], a: 0 },
+      { s: 'Mã 201', q: 'Companies should provide training programs ______ staff can adapt to new technologies easily.', o: ['so that', 'because', 'although', 'unless'], a: 0 },
+      { s: 'Mã 201', q: 'Automated systems are designed to minimize human error and ______ productivity.', o: ['boost', 'decline', 'obstacle', 'hesitate'], a: 0 },
+      { s: 'Mã 201', q: 'Neither automation ______ robotics can replace human creativity completely.', o: ['or', 'nor', 'and', 'but'], a: 1 },
+      { s: 'Mã 201', q: 'Employees are advised ______ continuous learning to stay competitive.', o: ['pursue', 'to pursue', 'pursuing', 'pursued'], a: 1 },
+      { s: 'Mã 201', q: 'Rearrange 3 clauses into a sentence:\n1. which helps reduce carbon emissions significantly\n2. Commuters are encouraged to use public transport\n3. during peak hours in major cities.', o: ['2 - 3 - 1', '1 - 2 - 3', '3 - 1 - 2', '2 - 1 - 3'], a: 0 },
+      { s: 'Mã 201', q: 'Rearrange paragraph sentences:\na. Firstly, modern smart cities utilize IoT technology to optimize traffic flow.\nb. In conclusion, smart urban design enhances the overall quality of life for residents.\nc. Furthermore, renewable energy sources are integrated into public infrastructure.\nd. Rapid urbanisation poses both great opportunities and severe environmental challenges.\ne. As a result, energy consumption and greenhouse gas emissions are greatly reduced.', o: ['d - a - c - e - b', 'a - c - e - d - b', 'd - c - a - b - e', 'a - d - c - e - b'], a: 0 },
+      { s: 'Mã 201', q: 'Rearrange dialogue:\na. Lan: Have you thought about taking up a zero-waste challenge this month?\nb. Minh: That sounds great! Where should we start?\nc. Lan: We can begin by bringing our own cloth bags and water bottles whenever we go out.', o: ['a - b - c', 'b - a - c', 'c - a - b', 'a - c - b'], a: 0 },
+      { s: 'Mã 201', q: 'Rearrange letter sentences:\na. Dear Sir/Madam,\nb. I am writing to express my interest in the Eco-Club Volunteer position advertised on your website.\nc. Having participated in several tree-planting projects, I possess strong teamwork skills.\nd. I look forward to hearing from you soon.\ne. Yours faithfully, Nguyen Van A.', o: ['a - b - c - d - e', 'b - a - c - d - e', 'a - c - b - e - d', 'a - b - d - c - e'], a: 0 },
+      { s: 'Mã 201', q: 'Rearrange paragraph sentences:\na. Building resilience is essential for young adults facing academic pressure.\nb. Second, maintaining a healthy lifestyle strengthens emotional well-being.\nc. First, learning to manage stress through mindfulness helps stay focused.\nd. Finally, seeking support from family and mentors provides valuable guidance.\ne. In short, inner strength enables individuals to overcome life\'s obstacles effectively.', o: ['a - c - b - d - e', 'c - b - d - a - e', 'a - b - c - d - e', 'c - a - b - d - e'], a: 0 },
+      { s: 'Mã 201', q: 'Urbanisation is accelerating worldwide, ______(18)______ millions of people from rural areas to cities every year in search of better economic opportunities.', o: ['drawing', 'to draw', 'drawn', 'drew'], a: 0 },
+      { s: 'Mã 201', q: 'However, uncontrolled city expansion often leads to severe traffic congestion and housing shortages, ______(19)______ city planners must address urgently.', o: ['which', 'that', 'where', 'whose'], a: 0 },
+      { s: 'Mã 201', q: 'Smart megacities are now developing sustainable transit systems ______(20)______ reduce environmental impact.', o: ['in order to', 'so as', 'because of', 'despite'], a: 0 },
+      { s: 'Mã 201', q: '______(21)______ heavy investments are required initially, the long-term economic and social benefits of sustainable cities are undeniable.', o: ['Although', 'Because', 'In case', 'Unless'], a: 0 },
+      { s: 'Mã 201', q: 'City dwellers who adopt green habits contribute significantly to making urban environments ______.', o: ['more liveable', 'liveably', 'liveability', 'most liveable'], a: 0 },
+      // Reading 1 (23-30)
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R1, q: "The word 'eliminating' in paragraph 1 is CLOSEST in meaning to ______.", o: ['removing', 'creating', 'expanding', 'preserving'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R1, q: 'According to paragraph 1, what is the main feature of a traditional linear economy?', o: ['Take-make-dispose model', 'Continuous recycling', 'Zero-waste production', 'Shared consumption'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R1, q: "The word 'they' in paragraph 1 refers to ______.", o: ['resources', 'materials', 'businesses', 'footprints'], a: 2 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R1, q: 'What is NOT mentioned as a benefit of the circular economy?', o: ['Increasing reliance on fossil fuels', 'Lowering carbon footprints', 'Creating new job opportunities', 'Reducing resource waste'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R1, q: "The word 'Advocates' in paragraph 2 is OPPOSITE in meaning to ______.", o: ['Supporters', 'Opponents', 'Promoters', 'Pioneers'], a: 1 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R1, q: 'Which of the following is TRUE according to the passage?', o: ['Circular economy creates new jobs in green technology.', 'Linear economy is more sustainable than circular economy.', 'Recycling leads to higher environmental degradation.', 'No major companies have adopted zero-waste practices.'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R1, q: "Which sentence best paraphrases 'this model is not only environmentally necessary but also economically advantageous'?", o: ['The circular model benefits both the environment and the economy.', 'The circular model is costly and bad for nature.', 'Environment is more important than financial gain.', 'Economy suffers when nature is protected.'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R1, q: 'In which paragraph does the author mention job creation in green sectors?', o: ['Paragraph 1', 'Paragraph 2', 'Both paragraphs', 'Neither paragraph'], a: 1 },
+      // Reading 2 (31-40)
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: "Where in the passage does the following sentence best fit? 'Workers must therefore actively update their skill sets to remain relevant.'", o: ['[1]', '[2]', '[3]', '[4]'], a: 1 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: "The word 'unprecedented' in paragraph 1 is CLOSEST in meaning to ______.", o: ['extraordinary / never seen before', 'slow and steady', 'predictable', 'traditional'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: "The word 'this' in paragraph 1 refers to ______.", o: ['rapid technological shift', 'customer service', 'human error', 'medical diagnosis'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: 'According to paragraph 2, which role is created due to AI development?', o: ['Data scientist', 'Manual assembly worker', 'Traditional typist', 'Switchboard operator'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: 'Which of the following best summarizes the main idea of paragraph 3?', o: ['Human soft skills are vital as AI cannot replicate them.', 'AI will completely replace all human jobs.', 'Technical skills are the only skills needed in the future.', 'Emotional intelligence is unnecessary in modern business.'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: "The word 'replicate' in paragraph 3 is CLOSEST in meaning to ______.", o: ['copy', 'destroy', 'ignore', 'prevent'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: "The word 'stability' in paragraph 3 is OPPOSITE in meaning to ______.", o: ['instability', 'security', 'balance', 'certainty'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: 'Which of the following is NOT TRUE according to the passage?', o: ['AI can easily replace human emotional intelligence.', 'Lifelong learning is crucial for future workers.', 'AI creates new specialized career opportunities.', 'Soft skills are uniquely human strengths.'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: 'Which of the following can be inferred from the passage?', o: ['Continuous skill upgrading reduces the risk of AI-induced unemployment.', 'AI will cause total economic collapse in developing nations.', 'Humans should stop developing AI technologies immediately.', 'Technical literacy is useless without a college degree.'], a: 0 },
+      { s: 'Mã 201', p: PASSAGE_ENG_201_R2, q: 'Which title best summarizes the entire passage?', o: ['Navigating the AI Transformation: Challenges and Human Resilience', 'The Complete Demise of Human Jobs', 'History of Industrial Automation', 'Why Computers Are Superior to Humans'], a: 0 },
+
+      // Mã 202 (22 câu)
+      { s: 'Mã 202', q: 'Cultural diversity enriches society by introducing new ideas and ______ perspectives.', o: ['broad', 'broaden', 'broadening', 'broadly'], a: 2 },
+      { s: 'Mã 202', q: 'When moving to a new country, immigrants often experience cultural shock before they ______.', o: ['adapt', 'adopt', 'adept', 'addict'], a: 0 },
+      { s: 'Mã 202', q: 'Preserving traditional customs helps young generations maintain their cultural ______.', o: ['identify', 'identity', 'identical', 'identification'], a: 1 },
+      { s: 'Mã 202', q: 'The festival attracted thousands of visitors who came to ______ local handicrafts.', o: ['admire', 'admire of', 'admiring', 'admiration'], a: 0 },
+      { s: 'Mã 202', q: 'If people were more open-minded, cultural misunderstandings ______ less frequently.', o: ['occur', 'would occur', 'will occur', 'occurred'], a: 1 },
+      { s: 'Mã 202', q: 'Globalization has made it easier for people to ______ cross-cultural friendships.', o: ['build up', 'break down', 'give in', 'take off'], a: 0 },
+      { s: 'Mã 202', q: 'Our club is looking for volunteers who are ______ about environmental protection.', o: ['passion', 'passionate', 'passionately', 'passiveness'], a: 1 },
+      { s: 'Mã 202', q: 'Volunteers will be responsible ______ organizing community clean-up campaigns.', o: ['for', 'with', 'at', 'to'], a: 0 },
+      { s: 'Mã 202', q: 'Participating in volunteer work provides young people ______ valuable real-world experience.', o: ['with', 'for', 'about', 'from'], a: 0 },
+      { s: 'Mã 202', q: 'Applicants must submit their registration forms ______ November 30th.', o: ['before', 'until', 'since', 'while'], a: 0 },
+      { s: 'Mã 202', q: 'Not only does volunteering help the community, ______ it also builds personal leadership.', o: ['and', 'but', 'or', 'so'], a: 1 },
+      { s: 'Mã 202', q: 'Please do not hesitate ______ us if you have any questions.', o: ['contact', 'to contact', 'contacting', 'contacted'], a: 1 },
+      { s: 'Mã 202', q: 'Rearrange 3 clauses:\n1. which allows students to study at their own pace\n2. Online learning platforms offer flexible schedules\n3. from anywhere in the world.', o: ['2 - 1 - 3', '1 - 2 - 3', '3 - 2 - 1', '2 - 3 - 1'], a: 0 },
+      { s: 'Mã 202', q: 'Rearrange paragraph:\na. Firstly, digital textbooks reduce printing costs and heavy backpacks.\nb. Modern educational technology has revolutionized traditional classrooms.\nc. In conclusion, integrating technology fosters an interactive learning environment.\nd. Furthermore, virtual reality simulations bring complex scientific concepts to life.\ne. As a result, student engagement and academic performance have improved.', o: ['b - a - d - e - c', 'a - b - d - c - e', 'b - d - a - c - e', 'a - d - b - e - c'], a: 0 },
+      { s: 'Mã 202', q: 'Rearrange dialogue:\na. Nam: Did you attend the international cultural festival yesterday?\nb. Hoa: Yes! I tasted delicious traditional dishes from over ten countries.\nc. Nam: Wow, that sounds like a fantastic experience!', o: ['a - b - c', 'b - a - c', 'c - a - b', 'a - c - b'], a: 0 },
+      { s: 'Mã 202', q: 'Rearrange letter:\na. Dear Hiring Manager,\nb. I am writing to apply for the position of Community Youth Leader.\nc. My background in social work enables me to organize youth projects effectively.\nd. Thank you for considering my application.\ne. Sincerely, Le Van B.', o: ['a - b - c - d - e', 'b - a - c - d - e', 'a - c - b - e - d', 'a - b - d - c - e'], a: 0 },
+      { s: 'Mã 202', q: 'Rearrange paragraph:\na. Overcoming social barriers requires persistence and social solidarity.\nb. First, public infrastructure must be upgraded to ensure wheelchair accessibility.\nc. Second, educational campaigns help eliminate social stigma against disabled persons.\nd. Finally, equal employment laws provide fair job opportunities for everyone.\ne. Together, these measures create an inclusive and compassionate society.', o: ['a - b - c - d - e', 'b - c - d - a - e', 'a - c - b - d - e', 'b - a - c - d - e'], a: 0 },
+      { s: 'Mã 202', q: 'People with disabilities often face significant physical and social obstacles, ______(18)______ prevent them from participating fully in community activities.', o: ['which', 'who', 'where', 'whose'], a: 0 },
+      { s: 'Mã 202', q: 'In recent years, many governments have enacted laws ______(19)______ equal access to education and employment for all citizens.', o: ['guaranteeing', 'to guarantee', 'guaranteed', 'guarantee'], a: 0 },
+      { s: 'Mã 202', q: 'Assistive technologies, such as voice-controlled software, enable individuals ______(20)______ obstacles independently.', o: ['to overcome', 'overcoming', 'overcome', 'overcome by'], a: 0 },
+      { s: 'Mã 202', q: '______(21)______ progress has been made, continuous public support is still necessary.', o: ['Although', 'Despite', 'Because of', 'In order that'], a: 0 },
+      { s: 'Mã 202', q: 'Building an inclusive society ensures that nobody is left ______.', o: ['behind', 'out', 'away', 'off'], a: 0 }
+    ];
+
+    // ---------------- STATE ----------------
+    let state = {
+      screen: 'home', // 'home' | 'exam' | 'result'
+      subject: null,  // 'ktpl' | 'eng'
+      examMCQ: [],    // Shuffled MCQ items with shuffled options
+      examTF: [],     // Shuffled True/False items (KTPL only)
+      ansMCQ: {},     // { idx: selectedLetterIndex (0..3) }
+      ansTF: {},      // { idx: { 0:'D'|'S', 1:..., 2:..., 3:... } }
+      flagMCQ: {},
+      flagTF: {},
+      timeRemaining: 50 * 60,
+      timeSpent: 0,
+      timerInterval: null,
+      resultFilter: 'all',
+      lastResult: null
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const SUB_LABELS = ['a', 'b', 'c', 'd'];
+
+    // ---------------- HELPERS ----------------
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const colors = { success: 'bg-emerald-600 text-white', warning: 'bg-amber-500 text-white', info: 'bg-slate-800 text-white' };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2800);
+    }
+
+    let modalCb = null;
+    function showModal({ title, messageHtml, confirmText = 'Xác nhận', confirmClass = 'bg-indigo-600 hover:bg-indigo-700', onConfirm }) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').innerHTML = messageHtml;
+      const btn = document.getElementById('modal-confirm');
+      btn.textContent = confirmText;
+      btn.className = `px-5 py-2.5 text-sm font-semibold text-white rounded-xl shadow-sm transition ${confirmClass}`;
+      modalCb = onConfirm;
+      const ov = document.getElementById('modal-overlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    }
+    function closeModal() {
+      const ov = document.getElementById('modal-overlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+      modalCb = null;
+    }
+    document.getElementById('modal-cancel').onclick = closeModal;
+    document.getElementById('modal-confirm').onclick = () => { const cb = modalCb; closeModal(); if (cb) cb(); };
+    document.getElementById('modal-overlay').onclick = (e) => { if (e.target.id === 'modal-overlay') closeModal(); };
+
+    // ---------------- NAVIGATION ----------------
+    function setScreen(scr) {
+      state.screen = scr;
+      document.getElementById('screen-home').classList.toggle('hidden', scr !== 'home');
+      document.getElementById('screen-exam').classList.toggle('hidden', scr !== 'exam');
+      document.getElementById('screen-result').classList.toggle('hidden', scr !== 'result');
+
+      const hcExam = document.getElementById('header-controls-exam');
+      const hcRes = document.getElementById('header-controls-result');
+      hcExam.classList.toggle('hidden', scr !== 'exam');
+      hcExam.classList.toggle('flex', scr === 'exam');
+      hcRes.classList.toggle('hidden', scr !== 'result');
+      hcRes.classList.toggle('flex', scr === 'result');
+
+      const title = document.getElementById('header-title');
+      const sub = document.getElementById('header-subtitle');
+      if (scr === 'home') {
+        title.textContent = 'Ôn Thi Cuối Học Kì I — Lớp 12';
+        sub.textContent = 'Ôn tập và kiểm tra kiến thức lớp 12';
+        stopTimer();
+      } else if (state.subject === 'ktpl') {
+        title.textContent = 'Giáo dục Kinh tế & Pháp luật 12';
+        sub.textContent = scr === 'exam' ? 'Đang làm bài • 24 câu Trắc nghiệm + 4 câu Đúng/Sai' : 'Kết quả & Đáp án chi tiết';
+      } else {
+        title.textContent = 'Tiếng Anh 12 (Form THPT 2025)';
+        sub.textContent = scr === 'exam' ? 'Đang làm bài • 40 câu Trắc nghiệm' : 'Kết quả & Đáp án chi tiết';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() { setScreen('home'); }
+    function goHomeWithCheck() {
+      if (state.screen === 'exam') {
+        showModal({
+          title: 'Quay về Trang chủ?',
+          messageHtml: 'Bài làm hiện tại của bạn sẽ không được lưu. Bạn có chắc muốn quay về trang chọn môn không?',
+          confirmText: 'Về Trang chủ',
+          confirmClass: 'bg-slate-700 hover:bg-slate-800',
+          onConfirm: goHome
+        });
+      } else {
+        goHome();
+      }
+    }
+
+    function confirmShuffleNewExam() {
+      showModal({
+        title: 'Đổi đề trộn mới?',
+        messageHtml: 'Hệ thống sẽ rút ngẫu nhiên bộ câu hỏi mới, trộn lại thứ tự đáp án A, B, C, D và đặt lại đồng hồ 50:00.',
+        confirmText: 'Đổi đề ngay',
+        onConfirm: () => startSubjectExam(state.subject)
+      });
+    }
+
+    // ---------------- BUILD RANDOMIZED EXAM ----------------
+    function prepareShuffledMCQ(item) {
+      const tagged = item.o.map((text, idx) => ({ text, isCorrect: idx === item.a }));
+      const shuffled = shuffleArray(tagged);
+      return {
+        s: item.s,
+        p: item.p || null,
+        q: item.q,
+        options: shuffled.map(x => x.text),
+        correctIdx: shuffled.findIndex(x => x.isCorrect)
+      };
+    }
+
+    function startSubjectExam(subject) {
+      state.subject = subject;
+      state.ansMCQ = {};
+      state.ansTF = {};
+      state.flagMCQ = {};
+      state.flagTF = {};
+      state.timeRemaining = 50 * 60;
+      state.timeSpent = 0;
+
+      if (subject === 'ktpl') {
+        state.examMCQ = shuffleArray(BANK_KTPL_MCQ).slice(0, 24).map(prepareShuffledMCQ);
+        state.examTF = shuffleArray(BANK_KTPL_TF).slice(0, 4);
+      } else {
+        // Chọn một mã đề hoàn chỉnh; không trộn câu giữa các mã đề khác nhau.
+        const papers = [...new Set(BANK_ENG.map(x => x.s))]
+          .map(code => ({ code, questions: BANK_ENG.filter(x => x.s === code) }))
+          .filter(paper => paper.questions.length >= 40);
+        const paper = papers.length
+          ? papers[Math.floor(Math.random() * papers.length)].questions.slice(0, 40)
+          : BANK_ENG.slice(0, 40);
+
+        // Chỉ đảo thứ tự câu trong từng phần độc lập:
+        // I (1–6), II (7–12), III (13–17).
+        // Cloze passage (18–22) và hai bài Reading (23–40) giữ nguyên thứ tự.
+        const part1 = shuffleArray(paper.slice(0, 6));
+        const part2 = shuffleArray(paper.slice(6, 12));
+        const part3 = shuffleArray(paper.slice(12, 17));
+        const fixedParts = paper.slice(17, 40);
+        state.examMCQ = [...part1, ...part2, ...part3, ...fixedParts].map(prepareShuffledMCQ);
+        state.examTF = [];
+      }
+
+      renderExam();
+      setScreen('exam');
+      startTimer();
+    }
+
+    // ---------------- TIMER ----------------
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        state.timeRemaining--;
+        state.timeSpent++;
+        updateTimerUI();
+        if (state.timeRemaining <= 0) {
+          stopTimer();
+          showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.', 'warning');
+          submitExam();
+        }
+      }, 1000);
+    }
+    function stopTimer() { if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; } }
+    function updateTimerUI() {
+      document.getElementById('timer-display').textContent = formatTime(state.timeRemaining);
+      document.getElementById('timer-badge').classList.toggle('pulse-warn', state.timeRemaining <= 300);
+    }
+
+    // ---------------- RENDER EXAM ----------------
+    function renderExam() {
+      const container = document.getElementById('exam-questions-container');
+      const isKTPL = state.subject === 'ktpl';
+      const accentBadge = isKTPL ? 'bg-emerald-600' : 'bg-indigo-600';
+      const accentSoft = isKTPL ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700';
+
+      let html = `
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-3 py-1 rounded-lg ${accentBadge} text-white text-xs font-bold">${isKTPL ? 'PHẦN I' : '40 CÂU'}</span>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">${isKTPL ? 'Trắc nghiệm nhiều lựa chọn (24 câu — 6.0 điểm)' : 'Trắc nghiệm Tiếng Anh 12 (40 câu — 10.0 điểm)'}</h2>
+            <p class="text-xs text-slate-500">Chọn 01 đáp án đúng nhất cho mỗi câu hỏi (0.25 điểm/câu)</p>
+          </div>
+        </div>
+      `;
+
+      state.examMCQ.forEach((item, idx) => {
+        const chosen = state.ansMCQ[idx];
+        const flagged = !!state.flagMCQ[idx];
+        html += `
+          <div id="q-mcq-${idx}" class="question-card bg-white rounded-2xl border ${flagged ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200'} shadow-sm p-5">
+            ${item.p ? `
+              <div class="mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line max-h-60 overflow-y-auto">
+                <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[11px] font-bold mb-2">Đoạn văn ngữ cảnh (Reading Passage)</span>
+                <div>${escapeHtml(item.p)}</div>
+              </div>
+            ` : ''}
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-start gap-2.5 flex-1">
+                <span class="px-2.5 py-1 rounded-lg ${accentSoft} text-xs font-extrabold shrink-0">Câu ${idx + 1}</span>
+                <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed whitespace-pre-line">${escapeHtml(item.q)}</div>
+              </div>
+              <button onclick="toggleFlagMCQ(${idx})" title="Gắn cờ xem lại"
+                class="p-2 rounded-xl border transition shrink-0 ${flagged ? 'bg-amber-50 text-amber-500 border-amber-200' : 'text-slate-400 border-transparent hover:bg-slate-100'}">
+                <svg class="w-4 h-4" fill="${flagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/>
+                </svg>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+              ${item.options.map((optText, oIdx) => {
+                const active = chosen === oIdx;
+                return `
+                  <button onclick="selectMCQ(${idx}, ${oIdx})"
+                    class="text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${active ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold ring-1 ring-indigo-600' : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700'}">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${LETTERS[oIdx]}</span>
+                    <span class="leading-snug">${escapeHtml(optText)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (isKTPL && state.examTF.length > 0) {
+        html += `
+          <div class="flex items-center gap-3 pt-4 mb-2">
+            <span class="px-3 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold">PHẦN II</span>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Trắc nghiệm Đúng / Sai (4 câu — 4.0 điểm)</h2>
+              <p class="text-xs text-slate-500">Sai 1 ý trừ 0.5đ (còn 0.50đ) • Sai 2 ý trừ 0.75đ (còn 0.25đ) • Sai 3 ý trừ 0.9đ (còn 0.10đ)</p>
+            </div>
+          </div>
+        `;
+        state.examTF.forEach((item, idx) => {
+          const obj = state.ansTF[idx] || {};
+          const flagged = !!state.flagTF[idx];
+          html += `
+            <div id="q-tf-${idx}" class="question-card bg-white rounded-2xl border ${flagged ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200'} shadow-sm p-5">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-start gap-2.5 flex-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-extrabold shrink-0">Câu ${idx + 1}</span>
+                  <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${escapeHtml(item.q)}</p>
+                </div>
+                <button onclick="toggleFlagTF(${idx})" title="Gắn cờ xem lại"
+                  class="p-2 rounded-xl border transition shrink-0 ${flagged ? 'bg-amber-50 text-amber-500 border-amber-200' : 'text-slate-400 border-transparent hover:bg-slate-100'}">
+                  <svg class="w-4 h-4" fill="${flagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                ${item.st.map((stText, sIdx) => {
+                  const chosen = obj[sIdx] || '';
+                  return `
+                    <div class="p-3.5 bg-white hover:bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div class="flex items-start gap-2.5 text-sm text-slate-800">
+                        <span class="font-bold text-purple-700 shrink-0">${SUB_LABELS[sIdx]})</span>
+                        <span>${escapeHtml(stText)}</span>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                        <button onclick="selectTF(${idx}, ${sIdx}, 'D')"
+                          class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${chosen === 'D' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-600 border-slate-300 hover:border-emerald-400 hover:text-emerald-700'}">Đúng</button>
+                        <button onclick="selectTF(${idx}, ${sIdx}, 'S')"
+                          class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${chosen === 'S' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-white text-slate-600 border-slate-300 hover:border-rose-400 hover:text-rose-700'}">Sai</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      container.innerHTML = html;
+      renderNavPalette();
+    }
+
+    function selectMCQ(idx, oIdx) { state.ansMCQ[idx] = oIdx; renderExam(); }
+    function selectTF(idx, sIdx, val) {
+      if (!state.ansTF[idx]) state.ansTF[idx] = {};
+      state.ansTF[idx][sIdx] = val;
+      renderExam();
+    }
+    function toggleFlagMCQ(idx) { state.flagMCQ[idx] = !state.flagMCQ[idx]; renderExam(); }
+    function toggleFlagTF(idx) { state.flagTF[idx] = !state.flagTF[idx]; renderExam(); }
+
+    function isTFFull(idx) {
+      const o = state.ansTF[idx];
+      return o && o[0] && o[1] && o[2] && o[3];
+    }
+
+    function renderNavPalette() {
+      const pal = document.getElementById('nav-palette-content');
+      let doneMCQ = 0;
+      const mcqButtons = state.examMCQ.map((_, idx) => {
+        const done = state.ansMCQ[idx] !== undefined;
+        const flagged = !!state.flagMCQ[idx];
+        if (done) doneMCQ++;
+        let cls = 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200';
+        if (flagged) cls = 'bg-amber-400 text-slate-900 border border-amber-500 font-bold';
+        else if (done) cls = 'bg-indigo-600 text-white border border-indigo-600 font-bold';
+        return `<button onclick="scrollToId('q-mcq-${idx}')" class="h-8 rounded-lg text-xs transition ${cls}">${idx + 1}</button>`;
+      }).join('');
+
+      let doneTF = 0;
+      let tfSection = '';
+      if (state.examTF.length > 0) {
+        const tfBtns = state.examTF.map((_, idx) => {
+          const full = isTFFull(idx);
+          const flagged = !!state.flagTF[idx];
+          if (full) doneTF++;
+          let cls = 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200';
+          if (flagged) cls = 'bg-amber-400 text-slate-900 border border-amber-500 font-bold';
+          else if (full) cls = 'bg-purple-600 text-white border border-purple-600 font-bold';
+          return `<button onclick="scrollToId('q-tf-${idx}')" class="h-9 rounded-lg text-xs transition ${cls}">C${idx + 1}</button>`;
+        }).join('');
+        tfSection = `<p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-4 mb-2">Phần II: Đúng / Sai</p><div class="grid grid-cols-4 gap-2">${tfBtns}</div>`;
+      }
+
+      pal.innerHTML = `<p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Trắc nghiệm</p><div class="grid grid-cols-6 gap-1.5">${mcqButtons}</div>${tfSection}`;
+
+      const total = state.examMCQ.length + state.examTF.length;
+      const done = doneMCQ + doneTF;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('nav-progress-text').textContent = `${done}/${total}`;
+      document.getElementById('nav-progress-bar').style.width = `${pct}%`;
+      document.getElementById('exam-bottom-progress').textContent = `Đã hoàn thành ${done}/${total} câu (${pct}%).`;
+    }
+
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ---------------- SUBMIT & SCORING ----------------
+    function confirmSubmitExam() {
+      const doneMCQ = state.examMCQ.filter((_, i) => state.ansMCQ[i] !== undefined).length;
+      const doneTF = state.examTF.filter((_, i) => isTFFull(i)).length;
+      const total = state.examMCQ.length + state.examTF.length;
+      const left = total - (doneMCQ + doneTF);
+
+      showModal({
+        title: 'Xác nhận nộp bài',
+        messageHtml: `Bạn đã làm <b>${doneMCQ + doneTF}/${total}</b> câu hỏi.${left > 0 ? `<br><span class="text-amber-700 font-medium">Vẫn còn ${left} câu chưa hoàn thành. Bạn có muốn nộp bài luôn không?</span>` : ''}`,
+        confirmText: 'Nộp bài & Chấm điểm',
+        confirmClass: 'bg-emerald-600 hover:bg-emerald-700',
+        onConfirm: submitExam
+      });
+    }
+
+    function submitExam() {
+      stopTimer();
+      let mcqCorrect = 0;
+      const mcqDetails = state.examMCQ.map((item, idx) => {
+        const userIdx = state.ansMCQ[idx];
+        const isCorrect = userIdx !== undefined && userIdx === item.correctIdx;
+        if (isCorrect) mcqCorrect++;
+        return { idx, item, userIdx, isCorrect };
+      });
+      const mcqScore = Number((mcqCorrect * 0.25).toFixed(2));
+
+      let tfScoreRaw = 0;
+      let tfPerfect = 0;
+      const tfDetails = state.examTF.map((item, idx) => {
+        const obj = state.ansTF[idx] || {};
+        let correctSubs = 0;
+        const subs = item.st.map((stText, sIdx) => {
+          const userVal = obj[sIdx] || '';
+          const corrVal = item.a[sIdx];
+          const ok = userVal !== '' && userVal === corrVal;
+          if (ok) correctSubs++;
+          return { label: SUB_LABELS[sIdx], text: stText, userVal, corrVal, ok };
+        });
+
+        let score = 0;
+        let note = '';
+        if (correctSubs === 4) { score = 1.0; tfPerfect++; note = 'Đúng 4/4 ý: 1.00đ'; }
+        else if (correctSubs === 3) { score = 0.5; note = 'Sai 1 ý (-0.50đ): 0.50đ'; }
+        else if (correctSubs === 2) { score = 0.25; note = 'Sai 2 ý (-0.75đ): 0.25đ'; }
+        else if (correctSubs === 1) { score = 0.1; note = 'Sai 3 ý (-0.90đ): 0.10đ'; }
+        else { score = 0.0; note = 'Sai/bỏ trống 4 ý: 0.00đ'; }
+
+        tfScoreRaw += score;
+        return { idx, item, subs, score, note, isPerfect: correctSubs === 4 };
+      });
+      const tfScore = Number(tfScoreRaw.toFixed(2));
+      const totalScore = Number(Math.min(10, mcqScore + tfScore).toFixed(2));
+
+      state.lastResult = { totalScore, mcqScore, mcqCorrect, tfScore, tfPerfect, mcqDetails, tfDetails };
+      state.resultFilter = 'all';
+      renderResult();
+      setScreen('result');
+    }
+
+    function setResultFilter(f) {
+      state.resultFilter = f;
+      document.getElementById('filter-all-btn').className = f === 'all' ? 'px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white transition' : 'px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition';
+      document.getElementById('filter-wrong-btn').className = f === 'wrong' ? 'px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-600 text-white transition' : 'px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition';
+      renderResultDetails();
+    }
+
+    function renderResult() {
+      const r = state.lastResult;
+      const isKTPL = state.subject === 'ktpl';
+      document.getElementById('result-banner').className = isKTPL
+        ? 'bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white p-6 sm:p-8'
+        : 'bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white p-6 sm:p-8';
+
+      document.getElementById('result-exam-title').textContent = isKTPL ? 'Kết quả: Giáo dục Kinh tế & Pháp luật 12' : 'Kết quả: Tiếng Anh 12';
+      document.getElementById('result-total-score').textContent = r.totalScore.toFixed(2);
+
+      let fb = 'Cần ôn tập kỹ hơn các câu sai bên dưới nhé!';
+      if (r.totalScore >= 9) fb = 'Xuất sắc! Bạn đã sẵn sàng cho kỳ thi cuối học kì I.';
+      else if (r.totalScore >= 8) fb = 'Rất tốt! Cẩn thận hơn chút nữa là đạt điểm tuyệt đối.';
+      else if (r.totalScore >= 6.5) fb = 'Khá tốt! Xem lại các câu sai để bứt phá điểm cao hơn.';
+      document.getElementById('result-feedback-text').textContent = fb;
+
+      const grid = document.getElementById('result-metrics-grid');
+      if (isKTPL) {
+        grid.innerHTML = `
+          <div class="p-4 sm:p-5 text-center"><p class="text-xs font-semibold text-slate-500">Phần I (Trắc nghiệm)</p><p class="text-2xl font-extrabold text-emerald-600 mt-1">${r.mcqScore.toFixed(2)} / 6.00</p><p class="text-xs text-slate-500 mt-0.5">Đúng ${r.mcqCorrect}/24 câu</p></div>
+          <div class="p-4 sm:p-5 text-center"><p class="text-xs font-semibold text-slate-500">Phần II (Đúng/Sai)</p><p class="text-2xl font-extrabold text-purple-600 mt-1">${r.tfScore.toFixed(2)} / 4.00</p><p class="text-xs text-slate-500 mt-0.5">${r.tfPerfect}/4 câu trọn điểm</p></div>
+          <div class="p-4 sm:p-5 text-center"><p class="text-xs font-semibold text-slate-500">Thời gian làm bài</p><p class="text-2xl font-extrabold text-slate-800 mt-1">${formatTime(state.timeSpent)}</p><p class="text-xs text-slate-500 mt-0.5">Giới hạn: 50 phút</p></div>
+          <div class="p-4 sm:p-5 text-center"><p class="text-xs font-semibold text-slate-500">Tỉ lệ đạt điểm</p><p class="text-2xl font-extrabold text-blue-600 mt-1">${Math.round(r.totalScore * 10)}%</p><p class="text-xs text-slate-500 mt-0.5">Thang điểm 10</p></div>
+        `;
+      } else {
+        grid.innerHTML = `
+          <div class="p-4 sm:p-5 text-center"><p class="text-xs font-semibold text-slate-500">Số câu đúng</p><p class="text-2xl font-extrabold text-emerald-600 mt-1">${r.mcqCorrect} / 40</p><p class="text-xs text-slate-500 mt-0.5">0.25 điểm / câu</p></div>
+          <div class="p-4 sm:p-5 text-center"><p class="text-xs font-semibold text-slate-500">Số câu sai / trống</p><p class="text-2xl font-extrabold text-rose-600 mt-1">${40 - r.mcqCorrect}</p><p class="text-xs text-slate-500 mt-0.5">Xem lại bên dưới</p></div>
+          <div class="p-4 sm:p-5 text-center"><p class="text-xs font-semibold text-slate-500">Thời gian làm bài</p><p class="text-2xl font-extrabold text-slate-800 mt-1">${formatTime(state.timeSpent)}</p><p class="text-xs text-slate-500 mt-0.5">Giới hạn: 50 phút</p></div>
+          <div class="p-4 sm:p-5 text-center"><p class="text-xs font-semibold text-slate-500">Tỉ lệ chính xác</p><p class="text-2xl font-extrabold text-indigo-600 mt-1">${Math.round(r.totalScore * 10)}%</p><p class="text-xs text-slate-500 mt-0.5">Thang điểm 10</p></div>
+        `;
+      }
+      setResultFilter('all');
+    }
+
+    function renderResultDetails() {
+      const r = state.lastResult;
+      const onlyWrong = state.resultFilter === 'wrong';
+      const mcqList = onlyWrong ? r.mcqDetails.filter(d => !d.isCorrect) : r.mcqDetails;
+      const tfList = onlyWrong ? r.tfDetails.filter(d => !d.isPerfect) : r.tfDetails;
+
+      let html = '';
+      if (mcqList.length === 0 && tfList.length === 0) {
+        html = `<div class="bg-white rounded-2xl border border-emerald-200 p-8 text-center text-emerald-700 font-bold">Tuyệt vời! Bạn không có câu nào sai! 🎉</div>`;
+      } else {
+        mcqList.forEach(d => {
+          html += `
+            <div class="bg-white rounded-2xl border ${d.isCorrect ? 'border-emerald-200' : 'border-rose-200'} shadow-sm p-5">
+              ${d.item.p ? `<div class="mb-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 whitespace-pre-line max-h-40 overflow-y-auto">${escapeHtml(d.item.p)}</div>` : ''}
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                <div class="flex items-start gap-2.5 flex-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 ${d.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">Câu ${d.idx + 1}</span>
+                  <div class="text-sm sm:text-base font-medium text-slate-900 whitespace-pre-line">${escapeHtml(d.item.q)}</div>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ${d.isCorrect ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${d.isCorrect ? '+0.25đ' : '0.00đ'}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                ${d.item.options.map((optText, oIdx) => {
+                  const isCorr = oIdx === d.item.correctIdx;
+                  const isUser = oIdx === d.userIdx;
+                  let cls = 'border-slate-200 bg-slate-50/50 text-slate-600';
+                  let tag = '';
+                  if (isCorr) { cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold'; tag = '<span class="ml-auto text-[11px] font-bold text-emerald-700 shrink-0">Đúng</span>'; }
+                  else if (isUser && !isCorr) { cls = 'border-rose-400 bg-rose-50 text-rose-900 font-semibold'; tag = '<span class="ml-auto text-[11px] font-bold text-rose-700 shrink-0">Bạn chọn</span>'; }
+                  return `<div class="px-3.5 py-2.5 rounded-xl border flex items-center gap-2.5 ${cls}"><span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold bg-white/80 shrink-0">${LETTERS[oIdx]}</span><span class="leading-snug">${escapeHtml(optText)}</span>${tag}</div>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+
+        tfList.forEach(d => {
+          html += `
+            <div class="bg-white rounded-2xl border ${d.isPerfect ? 'border-emerald-200' : 'border-purple-200'} shadow-sm p-5 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 flex-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 bg-purple-100 text-purple-800">Phần II - Câu ${d.idx + 1}</span>
+                  <p class="text-sm sm:text-base font-medium text-slate-900">${escapeHtml(d.item.q)}</p>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full shrink-0 ${d.isPerfect ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${d.note}</span>
+              </div>
+              <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden text-sm">
+                ${d.subs.map(s => `
+                  <div class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${s.ok ? 'bg-emerald-50/40' : 'bg-rose-50/40'}">
+                    <div class="flex items-start gap-2 text-slate-800"><span class="font-bold text-slate-600 shrink-0">${s.label})</span><span>${escapeHtml(s.text)}</span></div>
+                    <div class="flex items-center gap-2 text-xs shrink-0 self-end sm:self-center">
+                      <span class="px-2.5 py-1 rounded-lg font-semibold ${s.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">Bạn chọn: ${s.userVal === 'D' ? 'Đúng' : s.userVal === 'S' ? 'Sai' : 'Trống'}</span>
+                      <span class="px-2.5 py-1 rounded-lg font-bold bg-white border border-slate-200 text-slate-800">Đáp án: ${s.corrVal === 'D' ? 'Đúng' : 'Sai'}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      document.getElementById('result-details-container').innerHTML = html;
+    }
+
+    // Init info labels
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('home-ktpl-bank-info').textContent = `Kho sẵn có: ${BANK_KTPL_MCQ.length} câu Trắc nghiệm + ${BANK_KTPL_TF.length} câu Đúng/Sai`;
+      document.getElementById('home-eng-bank-info').textContent = `Kho sẵn có: ${BANK_ENG.length} câu Trắc nghiệm (kèm đoạn văn đọc hiểu)`;
+    });
+  </script>
+</body>
+</html>
